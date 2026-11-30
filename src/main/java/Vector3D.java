@@ -1,4 +1,4 @@
-public class Vector3D {
+public class Vector3D implements Vector {
     private final double x;
     private final double y;
     private final double z;
@@ -10,19 +10,35 @@ public class Vector3D {
     public double getX() { return x; }
     public double getY() { return y; }
     public double getZ() { return z; }
-    public double scalar(Vector3D v) {
-        return (this.x * v.x) + (this.y * v.y) + (this.z * v.z);
+    @Override
+    public int dimension() {
+        return 3;
     }
+    @Override
+    public double getComponent(int i) {
+        if (i == 0) return x;
+        if (i == 1) return y;
+        if (i == 2) return z;
+        return 0;
+    }
+    @Override
+    public double scalar(Vector v) {
+        return (this.x * v.getComponent(0)) + (this.y * v.getComponent(1)) + (this.z * v.getComponent(2));
+    }
+    @Override
     public double len() {
         return Math.sqrt(this.x * this.x + this.y * this.y + this.z * this.z);
     }
-    public Vector3D multiply(double factor) {
+    @Override
+    public Vector multiply(double factor) {
         return new Vector3D(this.x * factor, this.y * factor, this.z * factor);
     }
-    public Vector3D add(Vector3D v) {
-        return new Vector3D(this.x + v.x, this.y + v.y, this.z + v.z);
+    @Override
+    public Vector add(Vector v) {
+        return new Vector3D(this.x + v.getComponent(0), this.y + v.getComponent(1), this.z + v.getComponent(2));
     }
-    public Vector3D sub(Vector3D v) {
-        return new Vector3D(this.x - v.x, this.y - v.y, this.z - v.z);
+    @Override
+    public Vector sub(Vector v) {
+        return new Vector3D(this.x - v.getComponent(0), this.y - v.getComponent(1), this.z - v.getComponent(2));
     }
 }

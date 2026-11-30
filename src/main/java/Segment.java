@@ -1,19 +1,19 @@
 public class Segment {
-    private final Vector3D start;
-    private final Vector3D end;
-    public Segment(Vector3D start, Vector3D end) {
+    private final Vector start;
+    private final Vector end;
+    public Segment(Vector start, Vector end) {
         this.start = start;
         this.end = end;
     }
-    public Vector3D getStart() { return start; }
-    public Vector3D getEnd() { return end; }
+    public Vector getStart() { return start; }
+    public Vector getEnd() { return end; }
     public double len() {
         return end.sub(start).len();
     }
-    public double distanceTo(Vector3D point) {
-        Vector3D s = point.sub(start);
-        Vector3D u = end.sub(start);
-        Vector3D q = point.sub(end);
+    public double distanceTo(Vector point) {
+        Vector s = point.sub(start);
+        Vector u = end.sub(start);
+        Vector q = point.sub(end);
         double distS = s.len();
         double distQ = q.len();
         double uDotU = u.scalar(u);

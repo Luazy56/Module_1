@@ -6,7 +6,7 @@ public class Vector3DTest {
     public void testAdd() {
         Vector3D a = new Vector3D(2, 3, 4);
         Vector3D b = new Vector3D(5, 1, 2);
-        Vector3D result = a.add(b);
+        Vector3D result = (Vector3D) a.add(b);
         assertEquals(7, result.getX(), DELTA);
         assertEquals(4, result.getY(), DELTA);
         assertEquals(6, result.getZ(), DELTA);
@@ -15,7 +15,7 @@ public class Vector3DTest {
     public void testSub() {
         Vector3D a = new Vector3D(2, 3, 4);
         Vector3D b = new Vector3D(5, 1, 2);
-        Vector3D result = a.sub(b);
+        Vector3D result = (Vector3D) a.sub(b);
         assertEquals(-3, result.getX(), DELTA);
         assertEquals(2, result.getY(), DELTA);
         assertEquals(2, result.getZ(), DELTA);
@@ -23,7 +23,7 @@ public class Vector3DTest {
     @Test
     public void testMultiply() {
         Vector3D a = new Vector3D(2, 3, 4);
-        Vector3D result = a.multiply(2);
+        Vector3D result = (Vector3D) a.multiply(2);
         assertEquals(4, result.getX(), DELTA);
         assertEquals(6, result.getY(), DELTA);
         assertEquals(8, result.getZ(), DELTA);
