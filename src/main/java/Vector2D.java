@@ -17,6 +17,9 @@ public class Vector2D implements Vector {
     }
     @Override
     public double scalar(Vector v) {
+        if (v.dimension() != 2) {
+            throw new IllegalArgumentException("Размерности векторов должны совпадать");
+        }
         return (this.x * v.getComponent(0)) + (this.y * v.getComponent(1));
     }
     @Override
@@ -29,10 +32,16 @@ public class Vector2D implements Vector {
     }
     @Override
     public Vector add(Vector v) {
+        if (v.dimension() != 2) {
+            throw new IllegalArgumentException("Размерности векторов должны совпадать");
+        }
         return new Vector2D(this.x + v.getComponent(0), this.y + v.getComponent(1));
     }
     @Override
     public Vector sub(Vector v) {
+        if (v.dimension() != 2) {
+            throw new IllegalArgumentException("Размерности векторов должны совпадать");
+        }
         return new Vector2D(this.x - v.getComponent(0), this.y - v.getComponent(1));
     }
 }

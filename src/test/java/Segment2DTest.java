@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 public class Segment2DTest {
     private final double DELTA = 0.0001;
     @Test
@@ -18,5 +19,17 @@ public class Segment2DTest {
         assertEquals(5.0, seg.distanceTo(point1), DELTA);
         Vector2D point2 = new Vector2D(15, 0);
         assertEquals(5.0, seg.distanceTo(point2), DELTA);
+    }
+    @Test
+    public void testAddDifferentDimensions2D() {
+        Vector2D a = new Vector2D(1, 2);
+        Vector3D b = new Vector3D(1, 2, 3);
+        assertThrows(IllegalArgumentException.class, () -> a.add(b));
+    }
+    @Test
+    public void testSubDifferentDimensions2D() {
+        Vector2D a = new Vector2D(1, 2);
+        Vector3D b = new Vector3D(1, 2, 3);
+        assertThrows(IllegalArgumentException.class, () -> a.sub(b));
     }
 }

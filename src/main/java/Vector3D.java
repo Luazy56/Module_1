@@ -23,6 +23,9 @@ public class Vector3D implements Vector {
     }
     @Override
     public double scalar(Vector v) {
+        if (v.dimension() != 3) {
+            throw new IllegalArgumentException("Размерности векторов должны совпадать");
+        }
         return (this.x * v.getComponent(0)) + (this.y * v.getComponent(1)) + (this.z * v.getComponent(2));
     }
     @Override
@@ -35,10 +38,16 @@ public class Vector3D implements Vector {
     }
     @Override
     public Vector add(Vector v) {
+        if (v.dimension() != 3) {
+            throw new IllegalArgumentException("Размерности векторов должны совпадать");
+        }
         return new Vector3D(this.x + v.getComponent(0), this.y + v.getComponent(1), this.z + v.getComponent(2));
     }
     @Override
     public Vector sub(Vector v) {
+        if (v.dimension() != 3) {
+            throw new IllegalArgumentException("Размерности векторов должны совпадать");
+        }
         return new Vector3D(this.x - v.getComponent(0), this.y - v.getComponent(1), this.z - v.getComponent(2));
     }
 }

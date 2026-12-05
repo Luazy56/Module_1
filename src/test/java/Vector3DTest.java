@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 public class Vector3DTest {
     private final double DELTA = 0.0001;
     @Test
@@ -38,5 +39,23 @@ public class Vector3DTest {
     public void testLen() {
         Vector3D a = new Vector3D(2, 3, 4);
         assertEquals(5.3851, a.len(), DELTA);
+    }
+    @Test
+    public void testAddDifferentDimensions() {
+        Vector3D a = new Vector3D(1, 2, 3);
+        Vector2D b = new Vector2D(1, 2);
+        assertThrows(IllegalArgumentException.class, () -> a.add(b));
+    }
+    @Test
+    public void testSubDifferentDimensions() {
+        Vector3D a = new Vector3D(1, 2, 3);
+        Vector2D b = new Vector2D(1, 2);
+        assertThrows(IllegalArgumentException.class, () -> a.sub(b));
+    }
+    @Test
+    public void testScalarDifferentDimensions() {
+        Vector3D a = new Vector3D(1, 2, 3);
+        Vector2D b = new Vector2D(1, 2);
+        assertThrows(IllegalArgumentException.class, () -> a.scalar(b));
     }
 }
